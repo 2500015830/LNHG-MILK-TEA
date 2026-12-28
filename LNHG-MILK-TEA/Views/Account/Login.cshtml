@@ -1,0 +1,88 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container" style="margin-top:50px; margin-bottom:50px;">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow-lg"
+                 style="border:none; border-radius:18px; overflow:hidden;">
+
+                <div class="text-center text-white p-4"
+                     style="background-color:#1565C0;">
+
+                    <h2 style="font-weight:bold;">🧋 LNHG MILK TEA</h2>
+                    <p class="mb-0">ĐĂNG NHẬP TÀI KHOẢN</p>
+                </div>
+
+                <div class="card-body p-4">
+
+                    @if (TempData["Message"] != null)
+                    {
+                        <div class="alert alert-success text-center">
+                            @TempData["Message"]
+                        </div>
+                    }
+
+                    @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group mb-3">
+                            <label for="username">Tên đăng nhập</label>
+
+                            <input type="text"
+                                   id="username"
+                                   name="username"
+                                   class="form-control"
+                                   placeholder="Nhập tên đăng nhập"
+                                   value="@(Request.Form["username"])"
+                                   autocomplete="username"
+                                   maxlength="50"
+                                   required />
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="password">Mật khẩu</label>
+
+                            <input type="password"
+                                   id="password"
+                                   name="password"
+                                   class="form-control"
+                                   placeholder="Nhập mật khẩu"
+                                   autocomplete="current-password"
+                                   required />
+                        </div>
+
+                        if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-danger">
+                                @ViewBag.Error
+                            </div>
+                        }
+
+                        <button type="submit"
+                                class="btn btn-primary btn-block w-100"
+                                style="background-color:#1565C0;
+                                       border:none;
+                                       padding:11px;
+                                       font-weight:bold;">
+                            ĐĂNG NHẬP
+                        </button>
+                    }
+
+                    <div class="text-center mt-3">
+                        <a href="@Url.Action("Index", "Home")"
+                           style="color:#1565C0;">
+                            ← Quay lại trang chủ
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

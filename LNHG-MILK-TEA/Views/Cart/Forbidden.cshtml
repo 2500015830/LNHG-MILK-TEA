@@ -1,0 +1,35 @@
+﻿@{
+    ViewBag.Title = "Không có quyền truy cập";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="card shadow-lg border-0 rounded-4 text-center p-5">
+
+        <div style="font-size: 75px;">🔒</div>
+
+        <h1 class="fw-bold mt-3" style="color: #1769aa;">
+            403 - KHÔNG CÓ QUYỀN TRUY CẬP
+        </h1>
+
+        <h4 class="mt-3">
+            Rất tiếc! Bạn không thể xem hóa đơn này.
+        </h4>
+
+        <p class="text-muted mt-3">
+            Hóa đơn không thuộc quyền truy cập của bạn.
+            Vui lòng quay lại trang chủ để tiếp tục mua sắm.
+        </p>
+
+        <div class="mt-4">
+            <a href="@Url.Action("Index", "Home")"
+               class="btn btn-primary btn-lg rounded-pill px-4">
+                🏠 Quay về trang chủ
+            </a>
+        </div>
+
+        <p class="text-muted mt-4 mb-0">
+            🧋 LNHG MILK TEA - Cảm ơn bạn!
+        </p>
+
+    </div>
+</div>

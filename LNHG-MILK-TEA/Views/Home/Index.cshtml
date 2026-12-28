@@ -1,0 +1,129 @@
+﻿@{
+    ViewBag.Title = "Trang chủ";
+}
+
+<style>
+    /* HIEU UNG KHUNG TRANG CHU */
+    .home-card {
+        position: relative;
+        border-radius: 15px;
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+        .home-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(21, 101, 192, 0.25);
+            z-index: 2;
+        }
+</style>
+
+<div class="container mt-4">
+
+    <!-- KHU VUC CHAO MUNG -->
+    <div class="p-5 mb-4 rounded text-center"
+         style="background: linear-gradient(135deg, #1565C0, #64B5F6); color: white;">
+
+        <h1 class="font-weight-bold">
+            🧋 CHÀO MỪNG ĐẾN VỚI LNHG MILK TEA
+        </h1>
+
+        <p class="lead mt-3">
+            Thưởng thức những ly trà sữa thơm ngon mỗi ngày!
+        </p>
+
+        <p>
+            Hương vị tuyệt vời – Chất lượng tuyệt hảo
+        </p>
+
+        <a href="@Url.Action("Index", "Product")"
+           class="btn btn-light btn-lg mt-3"
+           style="color: #1565C0;">
+            Khám phá sản phẩm
+        </a>
+    </div>
+
+    <!-- GIOI THIEU -->
+    <div class="text-center mt-5 mb-4">
+
+        <h2 class="text-primary font-weight-bold">
+            VỀ LNHG MILK TEA
+        </h2>
+
+        <p class="text-muted">
+            Chúng tôi mang đến những thức uống thơm ngon,
+            hấp dẫn và phù hợp với mọi sở thích.
+        </p>
+
+    </div>
+
+    <!-- BA UU DIEM -->
+    <div class="row text-center mb-5">
+
+        <div class="col-md-4 mb-3">
+            <div class="card home-card h-100 shadow-sm">
+                <div class="card-body">
+                    <div style="font-size: 45px;">🧋</div>
+
+                    <h5 class="text-primary mt-3">
+                        Thức uống đa dạng
+                    </h5>
+
+                    <p>
+                        Nhiều hương vị trà sữa thơm ngon
+                        để bạn lựa chọn.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card home-card h-100 shadow-sm">
+                <div class="card-body">
+                    <div style="font-size: 45px;">💙</div>
+
+                    <h5 class="text-primary mt-3">
+                        Chất lượng
+                    </h5>
+
+                    <p>
+                        Mang đến trải nghiệm thưởng thức
+                        tuyệt vời cho khách hàng.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card home-card h-100 shadow-sm">
+                <div class="card-body">
+                    <div style="font-size: 45px;">⭐</div>
+
+                    <h5 class="text-primary mt-3">
+                        Phục vụ tận tâm
+                    </h5>
+
+                    <p>
+                        Luôn mong muốn mang đến sự hài lòng
+                        cho khách hàng.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TRANG THAI DATABASE -->
+    <div class="alert alert-info home-card text-center">
+        <h5>Kiểm tra kết nối cơ sở dữ liệu</h5>
+
+        <p class="mb-1">
+            <strong>Database:</strong> 2500015830
+        </p>
+
+        <p class="mb-0">
+            <strong>Trạng thái:</strong>
+            @ViewBag.DatabaseStatus
+        </p>
+    </div>
+
+</div>

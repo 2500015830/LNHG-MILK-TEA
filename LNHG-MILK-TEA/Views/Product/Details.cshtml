@@ -1,0 +1,28 @@
+﻿@model LNHG_MILK_TEA.Models.Product
+@{ ViewBag.Title = Model.ProductName; }
+
+<div class="row my-4">
+    <div class="col-md-5">
+        <img src="@Url.Content("~/Images/" + Model.Image)" class="img-fluid" alt="@Model.ProductName" />
+    </div>
+    <div class="col-md-7">
+        <h2>@Model.ProductName</h2>
+        <h4 class="text-danger">@Model.Price.ToString("N0") đ</h4>
+        <p>@Model.Description</p>
+        <p>Còn lại: @Model.Quantity</p>
+        <p class="text-warning">@TempData["Message"]</p>
+
+        @using (Html.BeginForm("AddToCart", "Cart", FormMethod.Post))
+        {
+            var levels = new SelectList(new[] { "100%", "70%", "50%", "30%", "0%" });
+            @Html.AntiForgeryToken()
+            @Html.Hidden("id", Model.ProductID)
+            <p>Đường: @Html.DropDownList("sugar", levels)</p>
+            <p>Đá: @Html.DropDownList("ice", levels)</p>
+            <p>Số lượng: <input type="number" name="quantity" value="1" min="1" /></p>
+            <button type="submit" class="btn btn-success">Thêm vào giỏ</button>
+        }
+
+        @Html.ActionLink("Quay lại", "Index")
+    </div>
+</div>

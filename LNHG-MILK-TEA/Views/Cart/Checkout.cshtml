@@ -1,0 +1,178 @@
+﻿@model LNHG_MILK_TEA.Models.CheckoutViewModel
+
+@{
+    ViewBag.Title = "Thanh toán";
+}
+
+<div class="container mt-5 mb-5">
+
+    <h2 class="text-center text-primary font-weight-bold">
+        🧾 THÔNG TIN THANH TOÁN
+    </h2>
+
+    <p class="text-center text-muted">
+        Vui lòng điền thông tin để hoàn tất đơn hàng
+    </p>
+
+    <hr />
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info text-center">
+            @TempData["Message"]
+        </div>
+    }
+
+    @using (Html.BeginForm("Checkout", "Cart", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="card shadow-sm p-4 mx-auto"
+             style="max-width: 700px; border-radius: 15px;">
+
+            @Html.ValidationSummary(
+                     false,
+                     "",
+                     new { @class = "alert alert-danger" }
+                 )
+
+            <h4 class="text-primary mb-3">
+                Thông tin khách hàng
+            </h4>
+
+            <div class="form-group mb-3">
+                <label for="FullName">Họ và tên</label>
+
+                @Html.TextBoxFor(m => m.FullName,
+                         new
+                         {
+                             @class = "form-control",
+                             placeholder = "Nhập họ và tên",
+                             autocomplete = "name"
+                         })
+
+                @Html.ValidationMessageFor(
+                         m => m.FullName,
+                         "",
+                         new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="Phone">Số điện thoại</label>
+
+                @Html.TextBoxFor(m => m.Phone,
+                         new
+                         {
+                             @class = "form-control",
+                             placeholder = "Nhập số điện thoại",
+                             type = "tel",
+                             autocomplete = "tel",
+                             maxlength = "15"
+                         })
+
+                @Html.ValidationMessageFor(
+                         m => m.Phone,
+                         "",
+                         new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="Email">Email</label>
+
+                @Html.TextBoxFor(m => m.Email,
+                         new
+                         {
+                             @class = "form-control",
+                             placeholder = "Nhập email",
+                             type = "email",
+                             autocomplete = "email",
+                             maxlength = "150"
+                         })
+
+                @Html.ValidationMessageFor(
+                         m => m.Email,
+                         "",
+                         new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="Address">Địa chỉ nhận hàng</label>
+
+                @Html.TextAreaFor(m => m.Address,
+                         new
+                         {
+                             @class = "form-control",
+                             rows = "3",
+                             placeholder = "Nhập địa chỉ nhận hàng",
+                             autocomplete = "street-address",
+                             maxlength = "500"
+                         })
+
+                @Html.ValidationMessageFor(
+                         m => m.Address,
+                         "",
+                         new { @class = "text-danger" })
+            </div>
+
+            <hr />
+
+            <h4 class="text-primary mb-3">
+                Phương thức thanh toán
+            </h4>
+
+            <div class="form-group mb-3">
+                <label for="PaymentMethod">Chọn phương thức</label>
+
+                @Html.DropDownListFor(
+                         m => m.PaymentMethod,
+                         new SelectList(new[]
+                         {
+                        new SelectListItem
+                        {
+                            Text = "Thanh toán khi nhận hàng (COD)",
+                            Value = "COD"
+                        },
+                        new SelectListItem
+                        {
+                            Text = "Tiền mặt",
+                            Value = "Tiền mặt"
+                        }
+                         }, "Value", "Text"),
+                         "-- Chọn phương thức thanh toán --",
+                         new { @class = "form-control" }
+                     )
+
+                @Html.ValidationMessageFor(
+                         m => m.PaymentMethod,
+                         "",
+                         new { @class = "text-danger" })
+            </div>
+
+            <div class="alert alert-info mt-3">
+                <strong>Lưu ý:</strong>
+                Đơn hàng sẽ được ghi nhận sau khi bạn xác nhận đặt hàng.
+                Vui lòng kiểm tra kỹ thông tin nhận hàng.
+            </div>
+
+            <div class="text-center mt-4">
+
+                <button type="submit"
+                        class="btn btn-primary btn-lg">
+                    ✓ Xác nhận đặt hàng
+                </button>
+
+                <a href="@Url.Action("Index", "Cart")"
+                   class="btn btn-outline-secondary btn-lg">
+                    Quay lại giỏ hàng
+                </a>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

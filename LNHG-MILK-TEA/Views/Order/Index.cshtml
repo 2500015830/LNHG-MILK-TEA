@@ -1,0 +1,94 @@
+﻿@model IEnumerable<LNHG_MILK_TEA.Models.Order>
+
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4 mb-5">
+    <h2 class="text-center mb-4" style="color:#1769aa; font-weight:bold;">
+        QUẢN LÝ ĐƠN HÀNG
+    </h2>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Message"]
+        </div>
+    }
+
+    <div class="table-responsive shadow-sm"
+         style="border-radius:12px; overflow:hidden;">
+        <table class="table table-bordered table-hover text-center mb-0">
+            <thead style="background-color:#1769aa; color:white;">
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Ngày đặt</th>
+                    <th>Khách hàng</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th>Thanh toán</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        var payment = item.Payments == null
+                            ? null
+                            : item.Payments.OrderByDescending(p => p.PaymentID).FirstOrDefault();
+
+                        <tr>
+                            <td>#@item.OrderID</td>
+                            <td>@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                @(item.Customer != null
+                                    ? item.Customer.FullName
+                                    : "Không có thông tin")
+                            </td>
+                            <td style="color:#1769aa; font-weight:bold;">
+                                @item.TotalAmount.ToString("N0") đ
+                            </td>
+                            <td>@item.Status</td>
+                            <td>
+                                @if (payment != null)
+                                {
+                                    <div>@payment.PaymentMethod</div>
+                                    <small>@payment.PaymentStatus</small>
+                                }
+                                else
+                                {
+                                    <span>Chưa có</span>
+                                }
+                            </td>
+                            <td>
+                                <a href="@Url.Action("Details", "Order", new { id = item.OrderID })"
+                                   class="btn btn-sm btn-primary">
+                                    Xem chi tiết
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="py-4">
+                            Hiện chưa có đơn hàng nào.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-3">
+        <a href="@Url.Action("Index", "Home")"
+           class="btn btn-secondary">
+            ← Quay về trang chủ
+        </a>
+    </div>
+</div>

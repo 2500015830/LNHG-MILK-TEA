@@ -1,0 +1,21 @@
+﻿@model IEnumerable<LNHG_MILK_TEA.Models.Product>
+@{ ViewBag.Title = "Sản phẩm"; }
+
+<h2 class="my-3">Thực đơn</h2>
+<div class="row">
+    @foreach (var p in Model)
+    {
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="card h-100">
+                <img src="@Url.Content("~/Images/" + p.Image)" class="card-img-top"
+                     alt="@p.ProductName" style="height:200px;object-fit:cover" />
+                <div class="card-body">
+                    <h5>@p.ProductName</h5>
+                    <p class="text-danger">@p.Price.ToString("N0") đ</p>
+                    @Html.ActionLink("Xem chi tiết", "Details", new { id = p.ProductID },
+                        new { @class = "btn btn-primary" })
+                </div>
+            </div>
+        </div>
+    }
+</div>
