@@ -361,3 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+!LNHG-MILK-TEA/bin/
+LNHG-MILK-TEA/bin/*
+!LNHG-MILK-TEA/bin/roslyn/
+!LNHG-MILK-TEA/bin/roslyn/**
